@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>The Museum of Us</title>
+
+<style>
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: #f3eadc;
+    color: #563a32;
+    font-family: Georgia, serif;
+    min-height: 100vh;
+}
+
+.top-line {
+    height: 6px;
+    background-color: #713d3b;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 25px 7%;
+    border-bottom: 1px solid #d8c8b5;
+}
+
+.logo {
+    font-size: 15px;
+    letter-spacing: 3px;
+}
+
+.year {
+    font-size: 14px;
+    letter-spacing: 2px;
+    color: #956b5b;
+}
+
+.hero {
+    min-height: 80vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 40px 20px;
+    animation: appear 1.5s ease;
+}
+
+.small-title {
+    font-size: 13px;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+    color: #956b5b;
+    margin-bottom: 30px;
+}
+
+h1 {
+    font-size: clamp(45px, 10vw, 85px);
+    font-weight: normal;
+    line-height: 1.2;
+    color: #563a32;
+}
+
+h1 span {
+    font-style: italic;
+    color: #874b49;
+}
+
+.ornament {
+    font-size: 30px;
+    color: #a77c63;
+    margin: 30px 0;
+}
+
+.description {
+    font-size: 20px;
+    line-height: 1.8;
+    color: #806456;
+    margin-bottom: 40px;
+}
+
+.enter-button {
+    display: inline-block;
+    padding: 16px 35px;
+    background-color: #713d3b;
+    color: #f8efe3;
+    text-decoration: none;
+    font-size: 16px;
+    letter-spacing: 2px;
+    border: 1px solid #713d3b;
+    transition: 0.3s;
+}
+
+.enter-button:hover {
+    background-color: transparent;
+    color: #713d3b;
+}
+
+.bottom-note {
+    margin-top: 60px;
+    font-size: 13px;
+    letter-spacing: 2px;
+    color: #a18876;
+}
+
+footer {
+    text-align: center;
+    padding: 25px 15px;
+    border-top: 1px solid #d8c8b5;
+    color: #987b69;
+    font-size: 14px;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (max-width: 500px) {
+
+    header {
+        padding: 20px 5%;
+    }
+
+    .logo {
+        font-size: 12px;
+        letter-spacing: 2px;
+    }
+
+    .year {
+        font-size: 11px;
+        letter-spacing: 1px;
+    }
+
+    .description {
+        font-size: 18px;
+    }
+
+    .small-title {
+        letter-spacing: 3px;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="top-line"></div>
+
+<header>
+    <div class="logo">NELLA & SELENE</div>
+    <div class="year">2022 — 2026</div>
+</header>
+
+<main class="hero">
+
+    <div class="small-title">
+        A little place for us
+    </div>
+
+    <h1>
+        The Museum<br>
+        <span>of Us</span>
+    </h1>
+
+    <div class="ornament">✧</div>
+
+    <p class="description">
+        Four years of memories,<br>
+        laughter, little things<br>
+        and a friendship that keeps becoming.
+    </p>
+
+    <a href="museum.html" class="enter-button">
+        Enter the Museum
+    </a>
+
+    <div class="bottom-note">
+        A story worth keeping.
+    </div>
+
+</main>
+
+<footer>
+    Made with love, for our little world.
+</footer>
+
+</body>
+</html>
