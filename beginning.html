@@ -3,7 +3,10 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
   <title>The Beginning | The Museum of Us</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 
   <style>
     * {
@@ -13,161 +16,324 @@
     }
 
     body {
-      background: #f7f0e8;
-      color: #4a252b;
-      font-family: Georgia, serif;
-      padding: 25px;
+      background: #171512;
+      color: #eee5d8;
+      font-family: 'DM Sans', sans-serif;
+      min-height: 100vh;
+      padding: 40px 18px;
     }
 
-    .container {
+    .page {
       max-width: 760px;
       margin: 0 auto;
     }
 
-    .back {
+    .back-link {
       display: inline-block;
-      margin: 15px 0 35px;
-      color: #8b3e4b;
+      color: #bca88c;
       text-decoration: none;
-      font-size: 14px;
+      font-size: 13px;
+      letter-spacing: 1px;
+      margin-bottom: 45px;
+      transition: color 0.3s;
     }
 
-    .label {
-      text-transform: uppercase;
-      letter-spacing: 4px;
+    .back-link:hover {
+      color: #f0dfc2;
+    }
+
+    .room-number {
+      color: #bca88c;
       font-size: 11px;
-      color: #a16d70;
-      margin-bottom: 20px;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      text-align: center;
+      margin-bottom: 18px;
     }
 
     h1 {
-      font-size: clamp(42px, 8vw, 72px);
-      font-weight: normal;
-      line-height: 1.1;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(42px, 9vw, 68px);
+      font-weight: 500;
+      text-align: center;
+      line-height: 1;
       margin-bottom: 18px;
     }
 
     .subtitle {
-      font-size: 17px;
-      color: #87666a;
-      font-style: italic;
+      color: #a99c8b;
+      font-size: 13px;
+      text-align: center;
+      letter-spacing: 1px;
       margin-bottom: 45px;
     }
 
     .divider {
-      width: 65px;
+      width: 55px;
       height: 1px;
-      background: #b98589;
-      margin: 35px 0;
+      background: #8d7656;
+      margin: 0 auto 45px;
+    }
+
+    .letter-card {
+      background: #211e19;
+      border: 1px solid #393127;
+      padding: clamp(25px, 6vw, 55px);
+      border-radius: 3px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.18);
+    }
+
+    .letter-label {
+      color: #a98e69;
+      font-size: 10px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      margin-bottom: 30px;
+      text-align: center;
     }
 
     .letter {
-      background: #fffaf4;
-      padding: 35px;
-      border: 1px solid #eadbd2;
-      box-shadow: 0 10px 30px rgba(74, 37, 43, 0.06);
-      line-height: 2;
-      font-size: 17px;
+      direction: rtl;
+      text-align: right;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 22px;
+      line-height: 2.15;
+      color: #e8ddce;
+      white-space: pre-line;
     }
 
-    .letter p {
-      margin-bottom: 20px;
+    .letter .date {
+      color: #c4a982;
+      font-weight: 600;
     }
 
-    .memory-box {
-      margin-top: 35px;
-      padding: 25px;
-      border: 1px dashed #c9a3a0;
-      text-align: center;
-      color: #9a7475;
-      font-style: italic;
+    .letter .highlight {
+      color: #d7b98d;
+    }
+
+    .signature {
+      direction: rtl;
+      text-align: right;
+      margin-top: 40px;
+      color: #c4a982;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 25px;
       line-height: 1.8;
     }
 
-    .memory-box span {
-      display: block;
-      font-size: 30px;
-      margin-bottom: 10px;
-    }
-
-    .footer {
+    .bottom-note {
       text-align: center;
-      margin: 55px 0 20px;
-      font-size: 12px;
+      color: #756a5d;
+      font-size: 11px;
       letter-spacing: 2px;
-      color: #a17d7e;
+      margin-top: 45px;
+      line-height: 2;
     }
 
-    .next {
+    .bottom-link {
       display: block;
-      text-align: center;
-      margin-top: 35px;
-      color: #8b3e4b;
+      width: fit-content;
+      margin: 35px auto 0;
+      padding: 13px 25px;
+      border: 1px solid #6f5c43;
+      color: #d2b58b;
       text-decoration: none;
-      letter-spacing: 1px;
+      font-size: 11px;
+      letter-spacing: 2px;
+      transition: all 0.3s;
     }
 
-    @media (max-width: 600px) {
+    .bottom-link:hover {
+      background: #6f5c43;
+      color: #171512;
+    }
+
+    @media (max-width: 480px) {
       body {
-        padding: 18px;
+        padding: 28px 14px;
+      }
+
+      .back-link {
+        margin-bottom: 35px;
       }
 
       .letter {
-        padding: 24px;
-        font-size: 16px;
+        font-size: 20px;
+        line-height: 2;
+      }
+
+      .letter-card {
+        padding: 25px 20px;
       }
     }
   </style>
 </head>
 
 <body>
-  <div class="container">
 
-    <a class="back" href="museum.html">← Back to the Museum</a>
+  <main class="page">
 
-    <p class="label">Room No. 01</p>
+    <a class="back-link" href="museum.html">← BACK TO THE MUSEUM</a>
 
-    <h1>The<br>Beginning</h1>
+    <p class="room-number">Room 01</p>
 
-    <p class="subtitle">Every beautiful story has a first page.</p>
+    <h1>The Beginning</h1>
+
+    <p class="subtitle">Every beautiful story has a beginning.</p>
 
     <div class="divider"></div>
 
-    <div class="letter">
-      <p>Dear Selene,</p>
+    <section class="letter-card">
 
-      <p>
-        I sometimes wonder how ordinary that first day must have seemed.
-        We had no idea that one day, those little moments would become
-        some of the most precious memories of our lives.
-      </p>
+      <p class="letter-label">A letter from Nella to Selene</p>
 
-      <p>
-        Somewhere between our first conversations and all the things
-        that followed, you became more than just a friend.
-        You became a part of my story.
-      </p>
+      <div class="letter">
+همه‌چیز از یه پیام ناشناس شروع شد.
+یه پیام ناشناس، راجع‌به یه رمان درحال نوشتن.
 
-      <p>
-        And if I could go back to the beginning, knowing everything
-        I know now, I would still choose this friendship.
-        Every single time.
-      </p>
+تو پیام دادی، من جواب دادم.
+هیچ‌کس نمی‌دونست اون نامه، قراره چه دنیایی رو بسازه.
 
-      <p>With love,<br>Nella ♡</p>
-    </div>
+کم‌کم، پای ثابت رمان من شدی.
+نظر می‌دادی، همراهی می‌کردی،
+و من خوشحال‌ترین بودم که برای یک نفر،
+رمان من انقدر جذابه.
 
-    <div class="memory-box">
-      <span>♡</span>
-      Add your first memory together here.<br>
-      The day, the place, or the little moment<br>
-      that started everything.
-    </div>
+بعدتر، کم‌کم به همدیگه نزدیک‌تر شدیم؛
+از فضای سرد و بی‌روح پیام ناشناس به پی‌وی رسیده بودیم.
+باهم صحبت می‌کردیم، کم‌کم از خودمون گفتیم
+و حس کردیم:
 
-    <a class="next" href="museum.html">Return to the Museum →</a>
+<span class="highlight">«جایی از روحمون برای همدیگه صیقل خورده و منتظره.»</span>
 
-    <p class="footer">NELLA & SELENE · 2022—2026</p>
+استارت این دوستی درخشان و شیرین،
+<span class="date">۱۲ آذر ۱۴۰۱</span> بود.
 
-  </div>
+بعد، اولین تماس تلفنی رخ داد؛
+<span class="date">۵ اردیبهشت ۱۴۰۲</span>،
+با کلی استرس و هیجان.
+
+اون لحظه، ثانیه‌ها و دقایق نفهمیدم چطوری گذشت،
+ولی می‌دونم شیرین‌ترین تماس تلفنی زندگی‌م بود.
+
+دوستی لانگ‌دیستنس هم سختی‌های خودش رو داشت.
+فکر کن دلت برای کسی تنگ می‌شد
+که یک‌بار هم ندیدی،
+ولی انقدر بهت نزدیک بود،
+انگار یه خیابون بینتون فاصله‌ست!
+
+روزها و ماه‌ها گذشت.
+
+درست <span class="date">۳۱ مرداد ۱۴۰۲</span> بود
+که دیدمت؛
+ساعت ۸ شب،
+توی حرم امام‌رضا!
+
+چه کسی فکرش رو می‌کرد
+با کیلومترها فاصله،
+دست‌هامون به همدیگه برسه
+و تن‌مون به آغوش همدیگه برسه؟!
+
+از شدت ذوق دیدنت،
+دل تو دلم نبود.
+
+یادمه حیاط رو دویدیم،
+چادرهامون تو باد می‌رقصید.
+
+یادمه باهم آب خوردیم، خندیدیم.
+یادمه روی فرش حیاط نشستیم، عکس گرفتیم.
+
+یادمه به همدیگه کادو دادیم.
+برای کادوت اصلاً ذوق نکردم.
+
+برای کادوت <span class="highlight">مُردم!</span>
+
+دوستی ما شده بود آرزوی بقیه آدم‌ها!
+دوستی‌مون داشت قوت و جون می‌گرفت.
+
+هیچ‌وقت دلم نلرزید که:
+«بعدش چی می‌شه؟!»
+
+تو آدم موندن بودی
+و منم پای رفتن نداشتم.
+
+یادمه برای قبولی‌ت توی نمونه‌دولتی جیغ می‌زدم.
+یادمه انقدر ذوق کردم که به همه گفتم:
+«رفیق‌م قبول شده!»
+
+یادمه برای قبولی‌م توی دانشگاه دلت شور می‌زد.
+بیشتر از من، برای قبولی‌م توی دانشگاه ذوق کردی.
+
+یادم می‌مونه که <span class="highlight">اولین نفری</span> بودی
+که ساعت ۳:۳۵ بعدازظهر زنگ زد و تبریک گفت.
+
+یادمه عاشق شدم،
+که بعد با صبوری پای تک‌تک حرف‌هام نشستی،
+بعدش گریه‌هام رو پس نزدی
+و شنیدی‌شون.
+
+یادمه برای قبولی‌ت توی دانشگاه،
+پشت تلفن دلم خالی شد و ذوق کردم.
+
+چون دیدم چقدر دویدی،
+چقدر تلاش کردی
+و جا نزدی.
+
+یادمه برای <span class="highlight">تولد ۲۰ سالگی‌م</span>
+نهایت معرفت و دوست‌داشتنت رو بهم نشون دادی.
+
+یادم نمی‌ره بخاطر پیام‌هات
+اشک می‌ریختم و می‌خندیدم.
+
+یادمه برای تک‌تک حرف‌های بد و خوب‌م،
+برای درگیری‌های ذهنی‌م،
+چقدر صبورانه به پام وایسادی و گوش دادی.
+
+هیچ‌وقت نمی‌تونم به گردپات برسم،
+بس که خوبی!
+
+انقدر که بی‌نقص و درست،
+توی هر زمان پیدات کردم و پیدا شدی!
+
+هیچ‌وقت جا نزدی.
+هیچ‌وقت عقب نکشیدی.
+
+یادم می‌مونه که چقدر برام تلاش کردی!
+
+کاش بتونم جبران کنم.
+کاش بتونم مثل خودت، پشتت بمونم.
+کاش بمونی و موندگارم بشی!
+
+کاش بتونم فارغ‌التحصیلی‌ت رو ببینم؛
+ببینم سرکار موردعلاقه‌ت رفتی و خوشحالی؛
+ماشین خریدنت رو ببینم؛
+ببینم خونه خریدی و زندگی دلخواهت رو ساختی؛
+ببینم لباس سفید به تن کردی
+و کسی که لایق و شایسته حضورته، کنارته!
+
+کاش تو هم توی تک‌تک لحظات زندگی‌م بمونی و ببینی...
+
+آخه رنگ تو با رنگ بقیه فرق داره!
+بوی حضورت با بقیه فرق داره!
+
+<span class="highlight">بمون و موندگار من شو، عزیزکرده‌م!</span> =)
+      </div>
+
+      <div class="signature">
+        همیشه،<br>
+        نِلّا
+      </div>
+
+    </section>
+
+    <p class="bottom-note">
+      SOME PEOPLE BECOME A PLACE<br>
+      YOU CAN ALWAYS RETURN TO.
+    </p>
+
+    <a class="bottom-link" href="museum.html">RETURN TO THE MUSEUM</a>
+
+  </main>
+
 </body>
 </html>
