@@ -1,345 +1,270 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>The Museum | Nella & Selene</title>
+  <title>The Museum of Us | Nella & Selene</title>
 
-<style>
-
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
-
-body {
-    background: #f3eadc;
-    color: #563a32;
-    font-family: Georgia, serif;
-}
-
-header {
-    padding: 25px 7%;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    border-bottom: 1px solid #d8c8b5;
-}
-
-.logo {
-    font-size: 14px;
-    letter-spacing: 3px;
-}
-
-.home {
-    color: #874b49;
-    text-decoration: none;
-    font-size: 15px;
-}
-
-.intro {
-    text-align: center;
-    padding: 80px 20px 50px;
-}
-
-.eyebrow {
-    font-size: 13px;
-    letter-spacing: 4px;
-    color: #956b5b;
-    margin-bottom: 25px;
-    text-transform: uppercase;
-}
-
-h1 {
-    font-size: clamp(42px, 9vw, 75px);
-    font-weight: normal;
-    line-height: 1.2;
-}
-
-h1 span {
-    font-style: italic;
-    color: #874b49;
-}
-
-.intro-text {
-    max-width: 500px;
-    margin: 25px auto 0;
-    font-size: 19px;
-    line-height: 1.8;
-    color: #806456;
-}
-
-.rooms {
-    max-width: 1000px;
-    margin: 0 auto;
-    padding: 30px 20px 90px;
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 25px;
-}
-
-.room {
-    background: #e9dccb;
-    border: 1px solid #d6c3ad;
-    padding: 40px 30px;
-    text-decoration: none;
-    color: #563a32;
-    min-height: 230px;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    transition: 0.3s;
-}
-
-.room:hover {
-    background: #e1cfbb;
-    transform: translateY(-5px);
-}
-
-.room-number {
-    font-size: 13px;
-    letter-spacing: 3px;
-    color: #a17b65;
-}
-
-.room h2 {
-    font-size: 30px;
-    font-weight: normal;
-    margin: 25px 0 15px;
-}
-
-.room p {
-    font-size: 17px;
-    line-height: 1.7;
-    color: #806456;
-}
-
-.room-arrow {
-    text-align: right;
-    font-size: 25px;
-    color: #874b49;
-    margin-top: 20px;
-}
-
-.room:last-child {
-    grid-column: 1 / -1;
-}
-
-.quote {
-    text-align: center;
-    padding: 60px 20px;
-    background: #713d3b;
-    color: #f3eadc;
-}
-
-.quote p {
-    font-size: 27px;
-    font-style: italic;
-    line-height: 1.6;
-}
-
-.quote span {
-    display: block;
-    margin-top: 20px;
-    font-size: 13px;
-    letter-spacing: 3px;
-    color: #d8bca7;
-}
-
-footer {
-    text-align: center;
-    padding: 25px;
-    color: #987b69;
-    font-size: 14px;
-}
-
-@media (max-width: 600px) {
-
-    header {
-        padding: 20px 5%;
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
     }
 
-    .logo {
-        font-size: 11px;
-        letter-spacing: 2px;
+    body {
+      background: #f7f0e8;
+      color: #4a252b;
+      font-family: Georgia, serif;
+      padding: 25px;
     }
 
-    .rooms {
-        grid-template-columns: 1fr;
-        padding: 20px 18px 60px;
-        gap: 18px;
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
     }
 
-    .room {
-        min-height: 200px;
-        padding: 30px 25px;
+    .back {
+      display: inline-block;
+      margin: 15px 0 40px;
+      color: #8b3e4b;
+      text-decoration: none;
+      font-size: 14px;
     }
 
-    .room:last-child {
-        grid-column: auto;
+    .label {
+      text-transform: uppercase;
+      letter-spacing: 4px;
+      font-size: 11px;
+      color: #a16d70;
+      margin-bottom: 20px;
+      text-align: center;
+    }
+
+    h1 {
+      font-size: clamp(42px, 8vw, 75px);
+      font-weight: normal;
+      text-align: center;
+      line-height: 1.1;
+      margin-bottom: 20px;
+    }
+
+    .subtitle {
+      font-size: 17px;
+      color: #87666a;
+      font-style: italic;
+      text-align: center;
+      line-height: 1.8;
+      margin-bottom: 35px;
+    }
+
+    .divider {
+      width: 65px;
+      height: 1px;
+      background: #b98589;
+      margin: 35px auto;
     }
 
     .intro {
-        padding: 60px 20px 35px;
+      text-align: center;
+      font-size: 17px;
+      line-height: 2;
+      max-width: 650px;
+      margin: 0 auto 45px;
     }
 
-    .intro-text {
-        font-size: 17px;
+    .rooms {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+
+    .room {
+      display: block;
+      background: #fffaf4;
+      border: 1px solid #eadbd2;
+      padding: 30px;
+      text-decoration: none;
+      color: #4a252b;
+      transition: 0.3s ease;
+      box-shadow: 0 8px 25px rgba(74, 37, 43, 0.04);
+    }
+
+    .room:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 12px 30px rgba(74, 37, 43, 0.1);
+      border-color: #c9a3a0;
+    }
+
+    .room-number {
+      font-size: 11px;
+      letter-spacing: 3px;
+      color: #a16d70;
+      margin-bottom: 20px;
+    }
+
+    .room-icon {
+      font-size: 30px;
+      margin-bottom: 18px;
     }
 
     .room h2 {
-        font-size: 27px;
+      font-size: 25px;
+      font-weight: normal;
+      margin-bottom: 12px;
+      line-height: 1.3;
     }
 
-    .quote p {
-        font-size: 22px;
+    .room p {
+      font-size: 14px;
+      color: #87666a;
+      line-height: 1.8;
     }
 
-}
+    .room-link {
+      display: inline-block;
+      margin-top: 25px;
+      font-size: 12px;
+      letter-spacing: 1px;
+      color: #8b3e4b;
+    }
 
-</style>
+    .closing {
+      text-align: center;
+      font-style: italic;
+      color: #87666a;
+      font-size: 18px;
+      line-height: 1.9;
+      margin: 50px 0;
+    }
+
+    .footer {
+      text-align: center;
+      margin: 45px 0 20px;
+      font-size: 12px;
+      letter-spacing: 2px;
+      color: #a17d7e;
+    }
+
+    @media (max-width: 650px) {
+      body {
+        padding: 18px;
+      }
+
+      .rooms {
+        grid-template-columns: 1fr;
+      }
+
+      .room {
+        padding: 25px;
+      }
+    }
+  </style>
 </head>
 
 <body>
+  <div class="container">
 
-<header>
+    <a class="back" href="index.html">← Back to the Entrance</a>
 
-    <div class="logo">
-        NELLA & SELENE
-    </div>
+    <p class="label">A Private Collection of Memories</p>
 
-    <a href="index.html" class="home">
-        ← Back Home
-    </a>
+    <h1>The Museum<br>of Us</h1>
 
-</header>
-
-<section class="intro">
-
-    <div class="eyebrow">
-        Four years, five little worlds
-    </div>
-
-    <h1>
-        The Rooms<br>
-        <span>of Our Story</span>
-    </h1>
-
-    <p class="intro-text">
-        Every friendship has its own little universe.
-        These are the rooms that hold ours.
+    <p class="subtitle">
+      Nella & Selene<br>
+      Four years of friendship, preserved in little rooms.
     </p>
 
-</section>
+    <div class="divider"></div>
 
-<section class="rooms">
+    <p class="intro">
+      Welcome to our little museum.<br><br>
 
-    <a href="#beginning" class="room">
+      Every room holds a different piece of our story.
+      Some are filled with laughter, some with little things,
+      and some with memories that will stay with us forever.
+      <br><br>
 
-        <div class="room-number">ROOM 01</div>
-
-        <div>
-            <h2>The Beginning</h2>
-
-            <p>
-                Where our story started
-                and everything was new.
-            </p>
-        </div>
-
-        <div class="room-arrow">↗</div>
-
-    </a>
-
-    <a href="#laughing" class="room">
-
-        <div class="room-number">ROOM 02</div>
-
-        <div>
-            <h2>The Laughing Room</h2>
-
-            <p>
-                Silly moments, endless laughter
-                and jokes only we understand.
-            </p>
-        </div>
-
-        <div class="room-arrow">↗</div>
-
-    </a>
-
-    <a href="#little-things" class="room">
-
-        <div class="room-number">ROOM 03</div>
-
-        <div>
-            <h2>The Little Things</h2>
-
-            <p>
-                Small details that somehow
-                mean everything.
-            </p>
-        </div>
-
-        <div class="room-arrow">↗</div>
-
-    </a>
-
-    <a href="#hard-days" class="room">
-
-        <div class="room-number">ROOM 04</div>
-
-        <div>
-            <h2>The Hard Days</h2>
-
-            <p>
-                The days when being there
-                mattered the most.
-            </p>
-        </div>
-
-        <div class="room-arrow">↗</div>
-
-    </a>
-
-    <a href="#unforgettable" class="room">
-
-        <div class="room-number">ROOM 05</div>
-
-        <div>
-            <h2>The Unforgettable</h2>
-
-            <p>
-                The memories we never want
-                to leave behind.
-            </p>
-        </div>
-
-        <div class="room-arrow">↗</div>
-
-    </a>
-
-</section>
-
-<section class="quote">
-
-    <p>
-        "Some memories never leave.<br>
-        They simply become part of us."
+      Take your time.
+      This place was made for us.
     </p>
 
-    <span>
-        NELLA & SELENE
-    </span>
+    <div class="rooms">
 
-</section>
+      <!-- Room 01 -->
+      <a class="room" href="beginning.html">
+        <p class="room-number">ROOM NO. 01</p>
+        <div class="room-icon">♡</div>
+        <h2>The Beginning</h2>
+        <p>
+          Every beautiful story has a first page.
+          Let's return to where ours began.
+        </p>
+        <span class="room-link">ENTER ROOM →</span>
+      </a>
 
-<footer>
-    A little museum of a very big friendship.
-</footer>
+      <!-- Room 02 -->
+      <a class="room" href="laughing.html">
+        <p class="room-number">ROOM NO. 02</p>
+        <div class="room-icon">☀</div>
+        <h2>The Laughing Room</h2>
+        <p>
+          Inside jokes, ridiculous moments,
+          and laughter only we understand.
+        </p>
+        <span class="room-link">ENTER ROOM →</span>
+      </a>
 
+      <!-- Room 03 -->
+      <a class="room" href="little-things.html">
+        <p class="room-number">ROOM NO. 03</p>
+        <div class="room-icon">✧</div>
+        <h2>The Little Things</h2>
+        <p>
+          The tiny details that make our friendship
+          feel like home.
+        </p>
+        <span class="room-link">ENTER ROOM →</span>
+      </a>
+
+      <!-- Room 04 -->
+      <a class="room" href="hard-days.html">
+        <p class="room-number">ROOM NO. 04</p>
+        <div class="room-icon">☁</div>
+        <h2>The Hard Days</h2>
+        <p>
+          The days that weren't easy,
+          and the moments we were there for each other.
+        </p>
+        <span class="room-link">ENTER ROOM →</span>
+      </a>
+
+      <!-- Room 05 -->
+      <a class="room" href="unforgettable.html">
+        <p class="room-number">ROOM NO. 05</p>
+        <div class="room-icon">❀</div>
+        <h2>The Unforgettable</h2>
+        <p>
+          The memories we never want to lose
+          and the story that keeps going.
+        </p>
+        <span class="room-link">ENTER ROOM →</span>
+      </a>
+
+    </div>
+
+    <div class="divider"></div>
+
+    <p class="closing">
+      Five rooms.<br>
+      Countless memories.<br>
+      One friendship that means the world.
+    </p>
+
+    <p class="footer">NELLA & SELENE · 2022—2026</p>
+
+  </div>
 </body>
-  </html>
+</html>
