@@ -3,7 +3,10 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
   <title>The Little Things | The Museum of Us</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;600&family=Caveat:wght@400;500;600&display=swap" rel="stylesheet">
 
   <style>
     * {
@@ -13,198 +16,369 @@
     }
 
     body {
-      background: #f7f0e8;
-      color: #4a252b;
-      font-family: Georgia, serif;
-      padding: 25px;
+      background: #171512;
+      color: #eee5d8;
+      font-family: 'DM Sans', sans-serif;
+      min-height: 100vh;
+      padding: 40px 18px;
     }
 
-    .container {
-      max-width: 760px;
+    .page {
+      max-width: 850px;
       margin: 0 auto;
     }
 
-    .back {
+    .back-link {
       display: inline-block;
-      margin: 15px 0 35px;
-      color: #8b3e4b;
+      color: #bca88c;
       text-decoration: none;
-      font-size: 14px;
+      font-size: 13px;
+      letter-spacing: 1px;
+      margin-bottom: 45px;
+      transition: color 0.3s;
     }
 
-    .label {
-      text-transform: uppercase;
-      letter-spacing: 4px;
+    .back-link:hover {
+      color: #f0dfc2;
+    }
+
+    .room-number {
+      color: #bca88c;
       font-size: 11px;
-      color: #a16d70;
-      margin-bottom: 20px;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      text-align: center;
+      margin-bottom: 18px;
     }
 
     h1 {
-      font-size: clamp(42px, 8vw, 72px);
-      font-weight: normal;
-      line-height: 1.1;
-      margin-bottom: 20px;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(42px, 9vw, 68px);
+      font-weight: 500;
+      text-align: center;
+      line-height: 1;
+      margin-bottom: 18px;
     }
 
     .subtitle {
-      font-size: 17px;
-      color: #87666a;
-      font-style: italic;
-      margin-bottom: 40px;
+      color: #a99c8b;
+      font-size: 13px;
+      text-align: center;
+      letter-spacing: 1px;
+      margin-bottom: 35px;
+      line-height: 1.8;
     }
 
     .divider {
-      width: 65px;
+      width: 55px;
       height: 1px;
-      background: #b98589;
-      margin: 35px 0;
+      background: #8d7656;
+      margin: 0 auto 45px;
     }
 
     .intro {
-      font-size: 18px;
-      line-height: 2;
-      margin-bottom: 35px;
+      text-align: center;
+      color: #a99c8b;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 21px;
+      line-height: 1.8;
+      margin-bottom: 40px;
     }
 
-    .card {
-      background: #fffaf4;
-      border: 1px solid #eadbd2;
-      padding: 28px;
-      margin: 22px 0;
-      box-shadow: 0 10px 30px rgba(74, 37, 43, 0.05);
+    .notes {
+      display: flex;
+      flex-direction: column;
+      gap: 25px;
     }
 
-    .card .symbol {
-      font-size: 28px;
-      margin-bottom: 15px;
+    .note {
+      position: relative;
+      background: #e8ddc9;
+      color: #3a3025;
+      padding: 30px clamp(22px, 5vw, 45px);
+      border-radius: 2px;
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.18);
+      transform: rotate(-0.4deg);
     }
 
-    .card h2 {
-      font-size: 23px;
-      font-weight: normal;
+    .note:nth-child(even) {
+      transform: rotate(0.5deg);
+      background: #e2d4bd;
+    }
+
+    .note:nth-child(3) {
+      transform: rotate(-0.2deg);
+      background: #eee4d3;
+    }
+
+    .note-number {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 10px;
+      letter-spacing: 3px;
+      color: #927653;
       margin-bottom: 12px;
+      text-transform: uppercase;
     }
 
-    .card p {
-      color: #87666a;
+    .note h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(28px, 6vw, 38px);
+      font-weight: 600;
+      color: #4a3928;
+      line-height: 1.1;
+      margin-bottom: 22px;
+    }
+
+    .note-text {
+      direction: rtl;
+      text-align: right;
+      font-family: 'Caveat', 'Cormorant Garamond', serif;
+      font-size: 25px;
       line-height: 1.9;
-      font-style: italic;
+      white-space: normal;
+      overflow-wrap: break-word;
     }
 
-    .memory {
-      border: 1px dashed #c9a3a0;
-      padding: 25px;
-      margin-top: 30px;
-      line-height: 1.9;
-      color: #9a7475;
+    .note-text .highlight {
+      color: #8a5e35;
+      font-weight: 600;
+    }
+
+    .note-footer {
+      margin-top: 25px;
+      text-align: right;
+      direction: rtl;
+      color: #927653;
+      font-family: 'Caveat', cursive;
+      font-size: 20px;
+    }
+
+    .bottom-note {
       text-align: center;
-    }
-
-    .memory h2 {
-      font-size: 22px;
-      font-weight: normal;
-      margin-bottom: 15px;
-      color: #8b3e4b;
-    }
-
-    .footer {
-      text-align: center;
-      margin: 55px 0 20px;
-      font-size: 12px;
+      color: #756a5d;
+      font-size: 11px;
       letter-spacing: 2px;
-      color: #a17d7e;
+      margin-top: 50px;
+      line-height: 2;
     }
 
-    @media (max-width: 600px) {
+    .bottom-link {
+      display: block;
+      width: fit-content;
+      margin: 35px auto 0;
+      padding: 13px 25px;
+      border: 1px solid #6f5c43;
+      color: #d2b58b;
+      text-decoration: none;
+      font-size: 11px;
+      letter-spacing: 2px;
+      transition: all 0.3s;
+    }
+
+    .bottom-link:hover {
+      background: #6f5c43;
+      color: #171512;
+    }
+
+    @media (max-width: 480px) {
       body {
-        padding: 18px;
+        padding: 28px 14px;
       }
 
-      .card {
-        padding: 23px;
+      .back-link {
+        margin-bottom: 35px;
+      }
+
+      .note {
+        padding: 25px 20px;
+      }
+
+      .note-text {
+        font-size: 23px;
+        line-height: 1.85;
       }
     }
   </style>
 </head>
 
 <body>
-  <div class="container">
 
-    <a class="back" href="museum.html">← Back to the Museum</a>
+  <main class="page">
 
-    <p class="label">Room No. 03</p>
+    <a class="back-link" href="museum.html">← BACK TO THE MUSEUM</a>
 
-    <h1>The<br>Little Things</h1>
+    <p class="room-number">Room 03</p>
+
+    <h1>The Little Things</h1>
 
     <p class="subtitle">
-      The smallest things often mean the most.
+      Little things. Little moments.<br>
+      A thousand reasons why you matter.
     </p>
 
     <div class="divider"></div>
 
     <p class="intro">
-      Dear Selene,<br><br>
-
-      Maybe friendship isn't always about the big moments.
-      Maybe it's about the little things we hardly notice
-      until we look back.
-      <br><br>
-
-      The messages, the familiar words, the tiny gestures,
-      the way you remember something I said weeks ago.
-      <br><br>
-
-      All those little things quietly remind me
-      how lucky I am to have you.
+      Some things are too important<br>
+      to leave unremembered.
     </p>
 
-    <div class="card">
-      <div class="symbol">♡</div>
-      <h2>The Things That Remind Me of You</h2>
-      <p>
-        A song, a place, a phrase, or something completely random
-        that somehow always brings you to my mind.
-      </p>
-    </div>
+    <section class="notes">
 
-    <div class="card">
-      <div class="symbol">✧</div>
-      <h2>Your Little Habits</h2>
-      <p>
-        The things you do without thinking
-        that have become familiar and dear to me.
-      </p>
-    </div>
+      <!-- NOTE 01 -->
 
-    <div class="card">
-      <div class="symbol">☁</div>
-      <h2>Our Everyday Moments</h2>
-      <p>
-        Ordinary conversations and simple days
-        that became special just because we shared them.
-      </p>
-    </div>
+      <article class="note">
 
-    <div class="memory">
-      <h2>A Collection of Little Things</h2>
+        <p class="note-number">Note 01</p>
 
-      Add your own memories here:<br><br>
+        <h2>The Way You Care</h2>
 
-      A phrase she always says.<br>
-      Something she once did for you.<br>
-      A tiny detail you never want to forget.
-    </div>
+        <div class="note-text" dir="rtl">
+          هر بار که حالم خوب نیست، تو دقیقه به دقیقه سؤال می‌کنی و در تلاشی که حال‌م رو خوب کنی.
 
-    <div class="divider"></div>
+          جوری قربون صدقه‌م می‌ری که حس می‌کنم کل حس‌های خوب دنیا رو فقط می‌تونم توی وجود تو پیدا کنم.
 
-    <p class="intro">
-      Maybe these things seem small to the world.<br>
-      But to me, they are pieces of us.
+          نمی‌دونم چطوریه که هر بار اتفاق خوبی می‌افته، تو درست و دقیق می‌رسی و جوری خوشحال می‌شی که انگار اون اتفاق برای تو رخ داده.
+        </div>
+
+        <p class="note-footer">— a little thing I love about you</p>
+
+      </article>
+
+
+      <!-- NOTE 02 -->
+
+      <article class="note">
+
+        <p class="note-number">Note 02</p>
+
+        <h2>A Song That Feels Like You</h2>
+
+        <div class="note-text" dir="rtl">
+          موزیک‌های مهرزادگان من رو یاد تو می‌ندازه؛
+
+          هیچ‌وقت نمی‌تونم <span class="highlight">«اتاق سرد آبی»</span> رو بشنوم و یادت نیفتم.
+
+          انقدر ۵ اپیزودش رو دوست دارم که قلبم مال اونه!
+        </div>
+
+        <p class="note-footer">— this one always reminds me of you</p>
+
+      </article>
+
+
+      <!-- NOTE 03 -->
+
+      <article class="note">
+
+        <p class="note-number">Note 03</p>
+
+        <h2>The Things I Admire</h2>
+
+        <div class="note-text" dir="rtl">
+          چیزی که همیشه ازت دوست داشتم این بود که همیشه پخته و سنجیده صحبت کردی؛
+
+          همیشه مثل یه خواهر کنارم بودی و موندی؛
+
+          همیشه به جدیدترین شیوه ممکن سوپرایزم کردی و شاد شدم؛
+
+          همیشه صبورانه بهم گوش دادی و هر وقت برگشتم، تورو پشت‌م دیدم!
+        </div>
+
+        <p class="note-footer">— things I never want to forget</p>
+
+      </article>
+
+
+      <!-- NOTE 04 -->
+
+      <article class="note">
+
+        <p class="note-number">Note 04</p>
+
+        <h2>Things You May Never Know</h2>
+
+        <div class="note-text" dir="rtl">
+          شاید ندونی، ولی اون روز که گریه می‌کردم و می‌گفتم:
+
+          <span class="highlight">«اون مال من نمی‌شه»</span>
+
+          یادم نمی‌ره گفتی:
+
+          <span class="highlight">«بغض‌ت رو نخور، من می‌فهمم»</span>
+
+          درحالیکه هیچ‌کس نفهمید؛
+
+          <br><br>
+
+          شاید ندونی، ولی اون روز که اولین‌بار راجع‌به برادرزاده‌ت به من گفتی، از شدت ذوق و خوشحالی روی پاهام بند نبودم؛
+
+          <br><br>
+
+          شاید ندونی، ولی اون روز که <span class="highlight">۸ صبح</span> تماس گرفتی و خبر قبولی دانشگاه‌ت رو گفتی، یخ کرده بودم و خواب و بیداری برام بی‌اهمیت بود.
+
+          فقط می‌خواستم مطمئن بشم همونی شد که می‌خوای؛
+
+          <br><br>
+
+          شاید ندونی، ولی اون روز که نوشتی:
+
+          <span class="highlight">«از همین که شبیه اونه می‌ترسم، دوست ندارم گریه‌ت رو در بیاره»</span>
+
+          یه لحظه حس کردم دنیا از حرکت وایساد و شگفت‌زده شدم که برای یک نفر انقدر مهمم و حواسش به منه!
+        </div>
+
+        <p class="note-footer">— I remember more than you know</p>
+
+      </article>
+
+
+      <!-- NOTE 05 -->
+
+      <article class="note">
+
+        <p class="note-number">Note 05</p>
+
+        <h2>I Keep You Close</h2>
+
+        <div class="note-text" dir="rtl">
+          فقط می‌خواستم یادت بندازم که همیشه حواسم بهت هست.
+
+          نهایت تلاش‌م رو می‌ذارم که <span class="highlight">حواسم بهت بمونه!</span>
+
+          با غصه‌ت، غمم می‌گیره.
+
+          با شادی‌ت، می‌خندم.
+
+          با موفقیتت، از ته قلبم ذوق می‌کنم و به عالم می‌گم:
+
+          <br><br>
+
+          <span class="highlight">
+            من حواس‌م به جز به جز تو هست، عزیزم.
+          </span>
+
+          <br><br>
+
+          جزئیات تو، برای من
+
+          <span class="highlight">«یه جور زندگیه!»</span>
+        </div>
+
+        <p class="note-footer">— always paying attention to you</p>
+
+      </article>
+
+    </section>
+
+    <p class="bottom-note">
+      THE LITTLE THINGS ARE NEVER LITTLE<br>
+      WHEN THEY BELONG TO SOMEONE YOU LOVE.
     </p>
 
-    <p class="footer">NELLA & SELENE · 2022—2026</p>
+    <a class="bottom-link" href="museum.html">RETURN TO THE MUSEUM</a>
 
-  </div>
+  </main>
+
 </body>
-</html>
+  </html>
