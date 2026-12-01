@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>If You Were a Story | The Museum of Us</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;600&family=Caveat:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background: #171512;
+      color: #eee5d8;
+      font-family: 'DM Sans', sans-serif;
+      min-height: 100vh;
+      padding: 35px 18px;
+    }
+
+    .page {
+      max-width: 850px;
+      margin: 0 auto;
+    }
+
+    .back-link {
+      display: inline-block;
+      color: #bca88c;
+      text-decoration: none;
+      font-size: 12px;
+      letter-spacing: 1.5px;
+      margin-bottom: 45px;
+    }
+
+    .back-link:hover {
+      color: #f0dfc2;
+    }
+
+    .room-number {
+      text-align: center;
+      color: #bca88c;
+      font-size: 11px;
+      letter-spacing: 4px;
+      margin-bottom: 18px;
+    }
+
+    h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(42px, 9vw, 70px);
+      font-weight: 500;
+      text-align: center;
+      line-height: 1;
+      margin-bottom: 18px;
+    }
+
+    .subtitle {
+      text-align: center;
+      color: #a99c8b;
+      font-size: 13px;
+      letter-spacing: 1px;
+      line-height: 1.8;
+      margin-bottom: 35px;
+    }
+
+    .divider {
+      width: 55px;
+      height: 1px;
+      background: #8d7656;
+      margin: 0 auto 40px;
+    }
+
+    .intro {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 23px;
+      line-height: 1.7;
+      text-align: center;
+      color: #c9b9a2;
+      margin-bottom: 45px;
+    }
+
+    .portrait {
+      border: 1px solid #4d4031;
+      padding: 30px clamp(20px, 5vw, 45px);
+      background: #211d18;
+      margin-bottom: 30px;
+    }
+
+    .portrait-label {
+      color: #a78c67;
+      font-size: 10px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      margin-bottom: 25px;
+    }
+
+    .section {
+      padding: 22px 0;
+      border-bottom: 1px solid #3b3126;
+    }
+
+    .section:last-child {
+      border-bottom: none;
+    }
+
+    .section-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 27px;
+      color: #cdb18a;
+      font-weight: 500;
+      margin-bottom: 12px;
+    }
+
+    .section-text {
+      direction: rtl;
+      text-align: right;
+      font-family: 'Caveat', serif;
+      font-size: 25px;
+      line-height: 1.8;
+      color: #e6d9c7;
+    }
+
+    .final-letter {
+      margin-top: 40px;
+      padding: 35px clamp(20px, 5vw, 45px);
+      background: #e6dac7;
+      color: #3a3025;
+      transform: rotate(-0.3deg);
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+    }
+
+    .final-label {
+      font-size: 10px;
+      letter-spacing: 3px;
+      color: #927653;
+      margin-bottom: 25px;
+    }
+
+    .final-text {
+      direction: rtl;
+      text-align: right;
+      font-family: 'Caveat', serif;
+      font-size: 27px;
+      line-height: 1.9;
+    }
+
+    .final-text strong {
+      color: #8a5e35;
+      font-weight: 600;
+    }
+
+    .signature {
+      direction: rtl;
+      text-align: right;
+      font-family: 'Caveat', cursive;
+      font-size: 23px;
+      color: #927653;
+      margin-top: 25px;
+    }
+
+    .bottom-note {
+      text-align: center;
+      color: #756a5d;
+      font-size: 11px;
+      letter-spacing: 2px;
+      line-height: 2;
+      margin-top: 50px;
+    }
+
+    .bottom-link {
+      display: block;
+      width: fit-content;
+      margin: 35px auto 0;
+      padding: 13px 25px;
+      border: 1px solid #6f5c43;
+      color: #d2b58b;
+      text-decoration: none;
+      font-size: 11px;
+      letter-spacing: 2px;
+      transition: all 0.3s;
+    }
+
+    .bottom-link:hover {
+      background: #6f5c43;
+      color: #171512;
+    }
+
+    @media (max-width: 480px) {
+      body {
+        padding: 28px 14px;
+      }
+
+      .back-link {
+        margin-bottom: 35px;
+      }
+
+      .portrait {
+        padding: 25px 20px;
+      }
+
+      .section-text {
+        font-size: 23px;
+      }
+
+      .final-text {
+        font-size: 25px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <main class="page">
+
+    <a class="back-link" href="museum.html">← BACK TO THE MUSEUM</a>
+
+    <p class="room-number">Room 04</p>
+
+    <h1>If You Were a Story</h1>
+
+    <p class="subtitle">
+      A portrait of Selene,<br>
+      written by someone who knows her heart.
+    </p>
+
+    <div class="divider"></div>
+
+    <p class="intro">
+      If I had to describe you<br>
+      without telling a single memory...
+    </p>
+
+    <section class="portrait">
+
+      <p class="portrait-label">A portrait of you</p>
+
+      <div class="section">
+        <h2 class="section-title">If You Were a Color</h2>
+        <p class="section-text" dir="rtl">
+          اگه تو یه رنگ بودی، آبی بودی؛
+          عمیق و پر از حرف، با یه سرسختی که نمی‌شه نادیده‌ش گرفت.
+        </p>
+      </div>
+
+      <div class="section">
+        <h2 class="section-title">If You Were a Season</h2>
+        <p class="section-text" dir="rtl">
+          اگه یه فصل بودی، بهار بودی؛
+          پر از طراوت و دلگرمی، با خنده‌ها و شادی‌ای که جون دوباره به آدم می‌ده.
+        </p>
+      </div>
+
+      <div class="section">
+        <h2 class="section-title">If You Were a City</h2>
+        <p class="section-text" dir="rtl">
+          اگه یه شهر بودی، رشت بودی؛
+          با همون اصالت و حال‌وهوایی که خودت داری.
+        </p>
+      </div>
+
+      <div class="section">
+        <h2 class="section-title">If You Were a Flower</h2>
+        <p class="section-text" dir="rtl">
+          اگه یه گل بودی، پیونی بودی؛
+          همیشه جذاب و خواستنی، هرجوری که باشی.
+        </p>
+      </div>
+
+      <div class="section">
+        <h2 class="section-title">If You Were a Song</h2>
+        <p class="section-text" dir="rtl">
+          و اگه یه آهنگ بودی، دامن زردو ممرضا بودی؛
+          گرم و اصیل و زنده، درست مثل خودت.
+        </p>
+      </div>
+
+      <div class="section">
+        <h2 class="section-title">If I Had to Describe You</h2>
+        <p class="section-text" dir="rtl">
+          اگه بخوام با یه کلمه توصیفت کنم، می‌گم اصیل.
+          چون واقعاً چیزی توی وجودت هست که شبیه هیچ‌کس دیگه‌ای نیست.
+        </p>
+      </div>
+
+      <div class="section">
+        <h2 class="section-title">Something I See in You</h2>
+        <p class="section-text" dir="rtl">
+          یکی از چیزهایی که همیشه توی تو دوست داشتم، عمیق بودنت بوده؛
+          اینکه هیچ‌وقت سطحی از کنار چیزها نمی‌گذری.
+        </p>
+      </div>
+
+      <div class="section">
+        <h2 class="section-title">A Part of You I Admire</h2>
+        <p class="section-text" dir="rtl">
+          سرسخت و صبوری، حتی وقت‌هایی که شاید خودت هم خسته شده باشی.
+          و همیشه پخته و سنجیده حرف می‌زنی؛ چیزی که واقعاً تحسینش می‌کنم.
+        </p>
+      </div>
+
+      <div class="section">
+        <h2 class="section-title">If You Were a Place</h2>
+        <p class="section-text" dir="rtl">
+          اگه یه جا بودی، یه کافه‌ی مینیمال بودی با لامپ‌های زرد؛
+          یه جای گرم و آروم که آدم توش احساس می‌کنه به جایی تعلق داره.
+        </p>
+      </div>
+
+    </section>
+
+    <section class="final-letter">
+
+      <p class="final-label">And one thing I want you to know</p>
+
+      <div class="final-text" dir="rtl">
+        و آتنا،
+        یه چیزی هست که دلم می‌خواد همیشه یادت بمونه:
+
+        <br><br>
+
+        تو واقعاً <strong>توانمندی.</strong>
+
+        <br><br>
+
+        گاهی فکر می‌کنم خودت هم نمی‌دونی چقدر از پس کارهای بزرگ برمیای.
+
+        <br><br>
+
+        ولی من می‌دونم؛
+        واقعاً به توانایی‌هات باور دارم.
+      </div>
+
+      <p class="signature">— سلن</p>
+
+    </section>
+
+    <p class="bottom-note">
+      SOME PEOPLE ARE NOT JUST A MEMORY.<br>
+      THEY ARE A WHOLE PORTRAIT.
+    </p>
+
+    <a class="bottom-link" href="museum.html">RETURN TO THE MUSEUM</a>
+
+  </main>
+
+</body>
+  </html>
