@@ -4,7 +4,9 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <title>The Laughing Room | The Museum of Us</title>
+  <title>The Beautiful Things About Our Friendship</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 
   <style>
     * {
@@ -14,195 +16,821 @@
     }
 
     body {
-      background: #f7f0e8;
-      color: #4a252b;
-      font-family: Georgia, serif;
-      padding: 25px;
+      background: #171512;
+      color: #eee5d8;
+      font-family: 'DM Sans', sans-serif;
+      min-height: 100vh;
+      padding: 35px 18px 80px;
     }
 
     .container {
-      max-width: 760px;
+      max-width: 850px;
       margin: 0 auto;
     }
 
-    .back {
+    .back-link {
       display: inline-block;
-      margin: 15px 0 35px;
-      color: #8b3e4b;
+      color: #bca88c;
       text-decoration: none;
-      font-size: 14px;
+      font-size: 12px;
+      letter-spacing: 1.5px;
+      margin-bottom: 50px;
     }
 
-    .label {
-      text-transform: uppercase;
+    .back-link:hover {
+      color: #f0dfc2;
+    }
+
+    .eyebrow {
+      text-align: center;
+      color: #bca88c;
+      font-size: 10px;
       letter-spacing: 4px;
-      font-size: 11px;
-      color: #a16d70;
-      margin-bottom: 20px;
+      margin-bottom: 22px;
     }
 
     h1 {
-      font-size: clamp(42px, 8vw, 72px);
-      font-weight: normal;
-      line-height: 1.1;
-      margin-bottom: 20px;
-    }
-
-    .subtitle {
-      font-size: 17px;
-      color: #87666a;
-      font-style: italic;
-      margin-bottom: 40px;
-    }
-
-    .divider {
-      width: 65px;
-      height: 1px;
-      background: #b98589;
-      margin: 35px 0;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(42px, 9vw, 72px);
+      font-weight: 500;
+      text-align: center;
+      line-height: 1.05;
+      margin-bottom: 25px;
     }
 
     .intro {
-      font-size: 18px;
-      line-height: 2;
-      margin-bottom: 35px;
-    }
-
-    .quote {
-      background: #fffaf4;
-      border: 1px solid #eadbd2;
-      padding: 30px;
-      margin: 25px 0;
-      text-align: center;
-      box-shadow: 0 10px 30px rgba(74, 37, 43, 0.05);
-    }
-
-    .quote .emoji {
-      font-size: 30px;
-      margin-bottom: 15px;
-    }
-
-    .quote h2 {
+      font-family: 'Cormorant Garamond', serif;
       font-size: 23px;
-      font-weight: normal;
-      margin-bottom: 15px;
+      line-height: 1.8;
+      text-align: center;
+      color: #c9b9a2;
+      max-width: 680px;
+      margin: 0 auto 45px;
     }
 
-    .quote p {
-      color: #87666a;
-      line-height: 1.8;
+    .intro p {
+      margin-bottom: 20px;
+    }
+
+    .intro p:last-child {
+      margin-bottom: 0;
+    }
+
+    .intro-highlight {
+      color: #eee5d8;
       font-style: italic;
     }
 
-    .memory {
-      border: 1px dashed #c9a3a0;
-      padding: 25px;
-      margin-top: 30px;
-      line-height: 1.9;
-      color: #9a7475;
-      text-align: center;
+    .divider {
+      width: 55px;
+      height: 1px;
+      background: #8d7656;
+      margin: 0 auto 65px;
     }
 
-    .memory h2 {
-      font-size: 22px;
-      font-weight: normal;
+    .timeline {
+      position: relative;
+      padding: 10px 0;
+    }
+
+    .timeline::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      border-left: 1px dashed #75634c;
+    }
+
+    .station {
+      position: relative;
+      display: flex;
+      justify-content: flex-start;
+      width: 100%;
+      padding-bottom: 65px;
+    }
+
+    .station:nth-child(even) {
+      justify-content: flex-end;
+    }
+
+    .station::before {
+      content: "";
+      position: absolute;
+      left: 50%;
+      top: 28px;
+      transform: translateX(-50%);
+      width: 12px;
+      height: 12px;
+      background: #171512;
+      border: 1px solid #bca88c;
+      border-radius: 50%;
+      z-index: 2;
+    }
+
+    .station-card {
+      width: 43%;
+      background: #211d18;
+      border: 1px solid #4d4031;
+      padding: 28px 25px;
+      transition: background 0.3s ease, border-color 0.3s ease;
+    }
+
+    .station-card:hover {
+      background: #2b241c;
+      border-color: #a78c67;
+    }
+
+    .station-number {
+      color: #a78c67;
+      font-size: 10px;
+      letter-spacing: 2.5px;
+      line-height: 1.8;
+      margin-bottom: 18px;
+    }
+
+    .station-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(26px, 5vw, 36px);
+      font-weight: 500;
+      line-height: 1.15;
+      color: #eee5d8;
+      margin-bottom: 20px;
+    }
+
+    .station-text {
+      direction: rtl;
+      text-align: right;
+      color: #c9b9a2;
+      font-size: 14px;
+      line-height: 2.1;
+      overflow-wrap: anywhere;
+    }
+
+    .station-text p {
       margin-bottom: 15px;
-      color: #8b3e4b;
+    }
+
+    .station-text p:last-child {
+      margin-bottom: 0;
+    }
+
+    .chat {
+      direction: rtl;
+      text-align: right;
+      margin-top: 20px;
+      padding: 18px 17px;
+      background: #191612;
+      border-right: 2px solid #8d7656;
+      color: #eee5d8;
+      font-size: 14px;
+      line-height: 2.1;
+      overflow-wrap: anywhere;
+    }
+
+    .chat p {
+      margin-bottom: 15px;
+    }
+
+    .chat p:last-child {
+      margin-bottom: 0;
+    }
+
+    .speaker {
+      color: #bca88c;
+      font-size: 12px;
+      display: block;
+      margin-bottom: 5px;
+    }
+
+    .quote {
+      color: #eee5d8;
+    }
+
+    .ending {
+      text-align: center;
+      margin-top: 25px;
+      padding: 35px 20px;
+    }
+
+    .ending-line {
+      width: 1px;
+      height: 55px;
+      background: #8d7656;
+      margin: 0 auto 35px;
+    }
+
+    .ending-text {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(25px, 5vw, 37px);
+      line-height: 1.5;
+      color: #c9b9a2;
+    }
+
+    .ending-small {
+      color: #a99c8b;
+      font-size: 10px;
+      letter-spacing: 2.5px;
+      margin-top: 25px;
     }
 
     .footer {
       text-align: center;
-      margin: 55px 0 20px;
-      font-size: 12px;
+      color: #756a5d;
+      font-size: 11px;
       letter-spacing: 2px;
-      color: #a17d7e;
+      line-height: 2;
+      margin-top: 55px;
     }
 
     @media (max-width: 600px) {
       body {
-        padding: 18px;
+        padding: 28px 14px 60px;
       }
 
-      .quote {
-        padding: 23px;
+      .back-link {
+        margin-bottom: 38px;
+      }
+
+      .intro {
+        font-size: 21px;
+        margin-bottom: 35px;
+      }
+
+      .divider {
+        margin-bottom: 45px;
+      }
+
+      .timeline::before {
+        left: 12px;
+      }
+
+      .station,
+      .station:nth-child(even) {
+        justify-content: flex-start;
+        padding-left: 35px;
+        padding-bottom: 45px;
+      }
+
+      .station::before {
+        left: 12px;
+        top: 25px;
+      }
+
+      .station-card {
+        width: 100%;
+        padding: 25px 20px;
+      }
+
+      .station-title {
+        font-size: 30px;
+      }
+
+      .station-text,
+      .chat {
+        font-size: 14px;
+      }
+
+      .chat {
+        padding: 16px 14px;
       }
     }
   </style>
 </head>
 
 <body>
-  <div class="container">
 
-    <a class="back" href="museum.html">← Back to the Museum</a>
+  <main class="container">
 
-    <p class="label">Room No. 02</p>
+    <a class="back-link" href="museum.html">
+      ← BACK TO THE MUSEUM
+    </a>
 
-    <h1>The<br>Laughing Room</h1>
+    <p class="eyebrow">ROOM 02</p>
 
-    <p class="subtitle">
-      Some memories make you smile. Others make you laugh all over again.
-    </p>
+    <h1>
+      The Beautiful Things<br>
+      About Our Friendship
+    </h1>
 
-    <div class="divider"></div>
+    <!-- INTRODUCTION -->
 
-    <p class="intro">
-      Dear Selene,<br><br>
+    <div class="intro">
 
-      I think one of the best things about us is that we can turn
-      the most ordinary moments into something ridiculous.
-      <br><br>
-
-      We have our own language, our own jokes, and probably
-      a collection of conversations that would make absolutely
-      no sense to anyone else.
-      <br><br>
-
-      And honestly? I wouldn't trade any of it.
-    </p>
-
-    <div class="quote">
-      <div class="emoji">😂</div>
-      <h2>Our Inside Jokes</h2>
       <p>
-        The things that are funny for no reason.<br>
-        The things we can't explain to anyone.<br>
-        The things that will never get old.
+        Somewhere between all the little conversations,
+        the laughter, the unexpected moments,
+        and the days when we needed each other most,
+        a friendship quietly became something precious.
       </p>
-    </div>
 
-    <div class="quote">
-      <div class="emoji">🤍</div>
-      <h2>Our Uncontrollable Laughs</h2>
       <p>
-        Remember those moments when we tried to be serious
-        but somehow made everything worse?
+        I don't know if you remember every little thing
+        the way I do. But I remember the way you made
+        ordinary days feel different, the way your words
+        stayed with me, and the way, without even trying,
+        you became a part of so many chapters of my life.
       </p>
-    </div>
 
-    <div class="memory">
-      <h2>Our Personal Comedy Archive</h2>
+      <p>
+        So, Selene, this is a little collection
+        of the things I never want to forget.
+      </p>
 
-      Add your funniest memory here.<br>
-      Write down the joke, the situation,<br>
-      or the exact words that made you laugh.
-      <br><br>
+      <p class="intro-highlight">
+        Not because they were all extraordinary,<br>
+        but because they were ours.
+      </p>
 
-      Some things deserve to be remembered forever.
+      <p>
+        And that's what made them beautiful.
+      </p>
+
     </div>
 
     <div class="divider"></div>
 
-    <p class="intro">
-      Thank you for being the person I can laugh with
-      until my stomach hurts.
-      <br><br>
+    <section class="timeline">
 
-      Life is a little less serious<br>
-      and a lot more beautiful with you.
+      <!-- 01 -->
+
+      <article class="station">
+        <div class="station-card">
+          <p class="station-number">01 — A BEAUTIFUL BEGINNING</p>
+          <h2 class="station-title">Two Doors Opened for You</h2>
+
+          <div class="station-text">
+            <p>قبولی تیزهوشان و نمونه دولتی آتنا</p>
+          </div>
+        </div>
+      </article>
+
+      <!-- 02 -->
+
+      <article class="station">
+        <div class="station-card">
+          <p class="station-number">02 — THE SONG WE WAITED FOR</p>
+          <h2 class="station-title">The Song You Couldn't Wait For</h2>
+
+          <div class="station-text">
+            <p>
+              وقتی آتنا منتظر پخش موزیک «حل و فصل» بود
+              و منم منتظر بودم.
+            </p>
+          </div>
+        </div>
+      </article>
+
+      <!-- 03 -->
+
+      <article class="station">
+        <div class="station-card">
+          <p class="station-number">03 — A PLACE IN YOUR FAMILY</p>
+          <h2 class="station-title">You Became One of My Family</h2>
+
+          <div class="chat">
+            <p>
+              <span class="speaker">آتنا:</span>
+              <span class="quote">
+                ولی یگانه ولی تو شدی یه عضو خانوادما
+                <br>
+                یعنی خب من اون موضوع رو به هیشکی نمیگم
+                بعد ببین تو کی هستی که به تو گفتم 🫠
+              </span>
+            </p>
+          </div>
+        </div>
+      </article>
+
+      <!-- 04 -->
+
+      <article class="station">
+        <div class="station-card">
+          <p class="station-number">04 — A VERY ELEGANT GOODBYE</p>
+          <h2 class="station-title">The Most Elegant Way to Say “Go Away”</h2>
+
+          <div class="chat">
+            <p>
+              <span class="speaker">آتنا:</span>
+              <span class="quote">
+                دلم میخواد به یکی که رو مخمه بگم برو تو کوچه های شهر دور بزن فلان فلان شده
+                <br>
+                ببخشیدا
+                <br>
+                چون به کسی نگفتم اصلا رو دلم مونده به اون یارو بگم
+              </span>
+            </p>
+
+            <p>
+              <span class="speaker">یگانه:</span>
+              <span class="quote">
+                نگو برو تو کوچه های شهر دور بزن فلان فلان شده ❌
+                <br><br>
+                بگو.. شمارا در کوچه پس کوچه های این شهر صدا می‌زنند..
+                آیا نمی‌خواهید از جلوی چشمانم دور شوید؟ ✅
+              </span>
+            </p>
+
+            <p>
+              <span class="speaker">آتنا:</span>
+              <span class="quote">😂😂😂😂😂😂😂</span>
+            </p>
+          </div>
+        </div>
+      </article>
+
+      <!-- 05 -->
+
+      <article class="station">
+        <div class="station-card">
+          <p class="station-number">05 — OUR VERY OWN JOKE</p>
+          <h2 class="station-title">The Viiizh That Started It All</h2>
+
+          <div class="station-text">
+            <p>شوخی ویژژژژژژ ویژژژژژژ که با آتنا شروع شد</p>
+          </div>
+        </div>
+      </article>
+
+      <!-- 06 -->
+
+      <article class="station">
+        <div class="station-card">
+          <p class="station-number">06 — FRIENDLY WARFARE</p>
+          <h2 class="station-title">Our Sticker Wars</h2>
+
+          <div class="station-text">
+            <p>دعواهای استیکری</p>
+          </div>
+        </div>
+      </article>
+
+      <!-- 07 -->
+
+      <article class="station">
+        <div class="station-card">
+          <p class="station-number">07 — A WORD THAT STAYED</p>
+          <h2 class="station-title">The Omniscient One</h2>
+
+          <div class="station-text">
+            <p>لفظ دانای کل که برای یگانه جالب بود</p>
+          </div>
+        </div>
+      </article>
+
+      <!-- 08 -->
+
+      <article class="station">
+        <div class="station-card">
+          <p class="station-number">08 — TRUST, LITTLE BY LITTLE</p>
+          <h2 class="station-title">The First Person I Tell</h2>
+
+          <div class="station-text">
+            <p>
+              یه روزی چنین چیزی آتنا گفت ولی حالا ریزترین و بزرگ‌ترین
+              جزئیات و اتفاقات زندگی‌م رو اولین‌نفر می‌فهمه
+            </p>
+          </div>
+
+          <div class="chat">
+            <p>
+              <span class="speaker">آتنا:</span>
+              <span class="quote">
+                من واقعا منظورم اینکه فضولی کنم تو زندگیت نیستااا
+                <br>
+                ولی خب منظورم چیزاییه که تو زندگیت اذیتت میکنه رو اگه خواستی بگی
+                <br>
+                البته اگه چیزی نیست که چه بهتر انشالله همیشه به خیرو خوشی
+              </span>
+            </p>
+          </div>
+        </div>
+      </article>
+
+      <!-- 09 -->
+
+      <article class="station">
+        <div class="station-card">
+          <p class="station-number">09 — A FIRST FOR EVERYTHING</p>
+          <h2 class="station-title">The First “Zer Nazan!”</h2>
+
+          <div class="station-text">
+            <p>اولین‌باری که بهم فحش داد و من در کمال شگفتی ذوق کردم</p>
+          </div>
+
+          <div class="chat">
+            <p>
+              <span class="speaker">آتنا:</span>
+              <span class="quote">
+                زر نزن
+                <br>
+                یعنی چیزه
+                <br>
+                اشتباه شد
+                <br>
+                یعنی اشتباه نکن دوست عزیز
+              </span>
+            </p>
+
+            <p>
+              <span class="speaker">یگانه:</span>
+              <span class="quote">
+                یسسسسسس
+                <br>
+                همینهههههه
+                <br>
+                وایی آتنا
+                <br>
+                ذوق کردم.
+              </span>
+            </p>
+          </div>
+        </div>
+      </article>
+
+      <!-- 10 -->
+
+      <article class="station">
+        <div class="station-card">
+          <p class="station-number">10 — A NEW YEAR, TOGETHER</p>
+          <h2 class="station-title">A Wish to Keep Walking Together</h2>
+
+          <div class="station-text">
+            <p>
+              نامه‌ای که برای عید نوروز نوشتم و فرستادم
+              و پیام محبت‌آمیز آتنا
+            </p>
+          </div>
+
+          <div class="chat">
+            <p>
+              <span class="speaker">آتنا:</span>
+              <span class="quote">
+                تو این لحظه ها
+                <br>
+                دوتا جمله رو باید بهت بگم؛
+                <br>
+                اول اینکه ممنونم برای بودنت تو سال گذشته
+                <br>
+                دوم اینکه آرزو میکنم برای ادامه دادن باهات تو سال جدید:)🩷
+                <br>
+                عيدت مبارک باشه سلن قشنگم🫶🏻🫂
+              </span>
+            </p>
+          </div>
+        </div>
+      </article>
+
+      <!-- 11 -->
+
+      <article class="station">
+        <div class="station-card">
+          <p class="station-number">11 — I'M HERE, NO MATTER WHAT</p>
+          <h2 class="station-title">No Matter What, We're Here</h2>
+
+          <div class="station-text">
+            <p>قوت قلبی که آتنا برای کنکور من بهم داد:</p>
+          </div>
+
+          <div class="chat">
+            <p>
+              <span class="speaker">آتنا:</span>
+              <span class="quote">
+                خب خب شبت بخیر
+                <br>
+                انشاالله استرست کمتر شده باشه تا الان
+                <br><br>
+                در شب قبل از کنکور لازمه به چیزهایی اشاره کنم البته که حرفای اصلیم برای کنکور بعدیه ولی خب اینم مهمه به هرحال.
+                <br><br>
+                در مرحله اول واقعا بهت افتخار میکنم که با وجود شرایط خیلی سختِ امسال بازم خوندی و تلاش کردی!
+                <br><br>
+                خوشحالم که امسال چه کم چه زیاد کنارت بودم به عنوان یه کسی که گاهی شاید شنونده خوبی بوده.
+                <br><br>
+                مطمئنم فردا بعد ازینکه دفترچه رو تموم کردی، بعدش میگی وای چقدر خوب بود و مطمئنم نتایجش که بیاد باعث اشک شوق میشه:)
+                <br><br>
+                همه چی مطمئنم عالی پیش میره به امید خدا و تلاشای تو و اگر دعاهای ماهم تاثیری داشته باشه.
+                <br><br>
+                اینو بدون ما در هرصورت کنارتیم [حتی اگر یه دهم درصد هم نشد‌.]
+                <br><br>
+                ما بهت اطمینان داریم و منتظریم بهترینا رو رغم بزنی
+                <br>
+                به امید موفقیت قلب من🤍
+              </span>
+            </p>
+          </div>
+        </div>
+      </article>
+
+      <!-- 12 -->
+
+      <article class="station">
+        <div class="station-card">
+          <p class="station-number">12 — A LITTLE INVESTIGATION</p>
+          <h2 class="station-title">Your Little Instagram Investigation</h2>
+
+          <div class="station-text">
+            <p>
+              اولین‌بار، آتنا اولین و تنها کسی بود که به لایک اینستاگرامم دقت کرده بود:
+            </p>
+          </div>
+
+          <div class="chat">
+            <p>
+              <span class="speaker">آتنا:</span>
+              <span class="quote">
+                من یه پستی تو اینستا دیدم یه بنده خدایی که حالا اسم نمیبرمممم لایک کرده بود
+                <br>
+                و اونم این بود که وقتی رو یکی کراش میزنی و نمیخوای وابستش بشی ولی اینطوری میشه که هرروز بهش فکر میکنی😀
+                <br>
+                کی اونوقت؟🤨
+              </span>
+            </p>
+          </div>
+        </div>
+      </article>
+
+      <!-- 13 -->
+
+      <article class="station">
+        <div class="station-card">
+          <p class="station-number">13 — A MOMENT THAT HURT</p>
+          <h2 class="station-title">Half a Suitcase, a Whole World</h2>
+
+          <div class="station-text">
+            <p>
+              زمانی که آتنا برای جنگ، کل زندگی‌ش رو توی یه چمدون جمع کرده بود
+              و من غم داشتم و بغض کردم:
+            </p>
+          </div>
+
+          <div class="chat">
+            <p>
+              <span class="speaker">آتنا:</span>
+              <span class="quote">
+                هیچوقت فکر نمیکردم یه روز وسایل ضروری زندگیم از اونهمه وسیله بشه نصف چمدون.
+                <br><br>
+                یعنی حتی برای مسافرت هم چند دست لباس برمیدارن ولی الان وضعیت جوریه که فقط باید یه لباس داسته باشی که زمانی که خدایی نکرده زدن، تو بتونی همون یه تیکه رو برداری که تو خیابون خجالت نکشی
+                <br><br>
+                درواقع اصلا هیچوقت فکر نمیکردم برای وقتی که موشک زدن و بخوام فرار کنم چمدون ببندم. اونم فقط تصف چمدون مال منه
+                <br><br>
+                چون نمیشه که ده تا برداشت خب اون لحظه فقط فرار به ذهنت میرسه که تو فرار هم نمیتونی ده تا چمدون ببری
+                <br><br>
+                حتی شاید همین یدونه رو هم نشه برد.
+              </span>
+            </p>
+          </div>
+        </div>
+      </article>
+
+      <!-- 14 -->
+
+      <article class="station">
+        <div class="station-card">
+          <p class="station-number">14 — NOTHING IS TOO AWKWARD</p>
+          <h2 class="station-title">The Topic We Never Stop Discussing</h2>
+
+          <div class="station-text">
+            <p>
+              زمانی که آتنا فکر می‌کرد بخاطر جریانی که توضیح میده ممکنه معذب بشم،
+              درحالیکه حالا راجع‌به همون موضوع مغزش رو خوردم و میزگرد داریم:
+            </p>
+          </div>
+
+          <div class="chat">
+            <p>
+              <span class="speaker">آتنا:</span>
+              <span class="quote">
+                صبر کن یه لحظه؛ تو ازینکه من راجب این موضوع باهات حرف میزنم ناراحت میشی؟
+                یا احساس معذب بودن میکنی؟ اگه آره بگو من دیگه حرف نزنم راجبش هاااا
+                <br><br>
+                من فقط چون تو بهم اعتماد کردی و قضیه آقا علیرضا رو گفتی دارم اینارو میگم🫠
+              </span>
+            </p>
+          </div>
+        </div>
+      </article>
+
+      <!-- 15 -->
+
+      <article class="station">
+        <div class="station-card">
+          <p class="station-number">15 — A LAST FIRST DAY</p>
+          <h2 class="station-title">A Letter for Your Last First Day</h2>
+
+          <div class="station-text">
+            <p>
+              نامه‌ای که من برای اولین روزِ آخرین سال تحصیلی آتنا نوشتم و براش فرستادم
+            </p>
+          </div>
+        </div>
+      </article>
+
+      <!-- 16 -->
+
+      <article class="station">
+        <div class="station-card">
+          <p class="station-number">16 — MY NEW BEGINNING</p>
+          <h2 class="station-title">Your Excitement for My New Beginning</h2>
+
+          <div class="station-text">
+            <p>قبولی دانشگاه من و ذوق‌زدگی آتنا</p>
+          </div>
+        </div>
+      </article>
+
+      <!-- 17 -->
+
+      <article class="station">
+        <div class="station-card">
+          <p class="station-number">17 — SOMEONE CARED</p>
+          <h2 class="station-title">Someone Was Cheering for My Little Job</h2>
+
+          <div class="station-text">
+            <p>
+              جریان پیدا کردن شغل من و ذوق و پیگیری مداوم آتنا،
+              که اصلا فکر نمی‌کردم برای کسی مهم باشه
+            </p>
+          </div>
+        </div>
+      </article>
+
+      <!-- 18 -->
+
+      <article class="station">
+        <div class="station-card">
+          <p class="station-number">18 — THROUGH IT ALL</p>
+          <h2 class="station-title">You Stood Like a Mountain</h2>
+
+          <div class="station-text">
+            <p>
+              جریان عاشقی و اتفاقات بعدش که آتنا مثل کوه پشت‌م ایستاد
+              و ذره‌ای کوتاهی نکرد
+            </p>
+          </div>
+        </div>
+      </article>
+
+      <!-- 19 -->
+
+      <article class="station">
+        <div class="station-card">
+          <p class="station-number">19 — YOUR LITTLE VICTORY</p>
+          <h2 class="station-title">Your License, My Celebration</h2>
+
+          <div class="station-text">
+            <p>گرفتن گواهینامه آتنا و خوشحالی و هیجان من</p>
+          </div>
+        </div>
+      </article>
+
+      <!-- 20 -->
+
+      <article class="station">
+        <div class="station-card">
+          <p class="station-number">20 — YOUR NEW BEGINNING</p>
+          <h2 class="station-title">Your New Beginning, My Proud Heart</h2>
+
+          <div class="station-text">
+            <p>قبولی دانشگاه آتنا و ذوق‌زدگی من</p>
+          </div>
+        </div>
+      </article>
+
+      <!-- 21 -->
+
+      <article class="station">
+        <div class="station-card">
+          <p class="station-number">21 — THE FIRST CLASS</p>
+          <h2 class="station-title">A New Chapter Begins</h2>
+
+          <div class="station-text">
+            <p>اولین جلسه آنلاین کلاس آتنا برای دانشگاه</p>
+          </div>
+        </div>
+      </article>
+
+    </section>
+
+    <section class="ending">
+      <div class="ending-line"></div>
+
+      <p class="ending-text">
+        And somehow,<br>
+        the best parts are still ahead of us.
+      </p>
+
+      <p class="ending-small">
+        OUR STORY IS STILL UNFOLDING
+      </p>
+    </section>
+
+    <p class="footer">
+      MADE WITH LOVE<br>
+      FOR NELLA & SELENE
     </p>
 
-    <p class="footer">NELLA & SELENE · 2022—2026</p>
+  </main>
 
-  </div>
 </body>
-                           </html>
+            </html>
